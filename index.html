@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="eyebrow">Admissions office</div>
+      <h1>Student registry</h1>
+    </div>
+    <button class="btn primary" id="addBtn" type="button">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Add student
+    </button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><b id="statTotal">0</b><span>students</span></div>
+    <div class="stat"><b id="statCourses">0</b><span>courses</span></div>
+    <div class="stat"><b id="statMonth">0</b><span>added this month</span></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search by ID, name, email or phone" aria-label="Search students">
+    </div>
+    <select id="courseFilter" aria-label="Filter by course"><option value="">All courses</option></select>
+  </div>
+
+  <section class="panel">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-key="sid"><button type="button">ID <span class="arrow">▲</span></button></th>
+            <th data-key="name"><button type="button">Name <span class="arrow">▲</span></button></th>
+            <th data-key="email"><button type="button">Email <span class="arrow">▲</span></button></th>
+            <th data-key="course"><button type="button">Course <span class="arrow">▲</span></button></th>
+            <th data-key="phone"><button type="button">Phone <span class="arrow">▲</span></button></th>
+            <th data-key="createdAt"><button type="button">Created At <span class="arrow">▲</span></button></th>
+            <th style="padding:11px 14px;text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div id="empty" class="empty" hidden></div>
+  </section>
+  <p class="note" id="footNote">Loading students…</p>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <form id="form" novalidate>
+      <h2 id="formTitle">Add student</h2>
+      <div class="field">
+        <label for="f-name">Full name</label>
+        <input id="f-name" name="name" autocomplete="off" placeholder="e.g. Ananya Sharma">
+        <div class="err" id="e-name"></div>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="off" placeholder="name@example.com">
+        <div class="err" id="e-email"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="f-course">Course</label>
+          <input id="f-course" name="course" list="courseList" autocomplete="off" placeholder="e.g. B.Tech CSE">
+          <datalist id="courseList"></datalist>
+          <div class="err" id="e-course"></div>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="off" placeholder="+91 98765 43210">
+          <div class="err" id="e-phone"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" type="button" id="cancelBtn">Cancel</button>
+        <button class="btn primary" type="submit" id="saveBtn">Save student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
